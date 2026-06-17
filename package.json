@@ -1,0 +1,46 @@
+{
+  "name": "ledgerview",
+  "private": true,
+  "version": "0.8.0",
+  "type": "module",
+  "description": "瀏覽器內檢視大量明細帳的 Webapp（DuckDB-WASM + AG Grid）",
+  "scripts": {
+    "prepare:wasm": "node scripts/prepare-duckdb-wasm.mjs",
+    "prepare:ext": "node scripts/prepare-duckdb-extensions.mjs",
+    "predev": "npm run prepare:wasm && npm run prepare:ext",
+    "dev": "vite",
+    "prebuild": "npm run prepare:wasm && npm run prepare:ext",
+    "build": "tsc --noEmit && vite build",
+    "prepreview": "npm run prepare:wasm && npm run prepare:ext",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b --noEmit",
+    "fixtures": "node scripts/generate-fixtures.mjs",
+    "fixtures:huge": "node scripts/generate-fixtures.mjs --huge",
+    "repartition": "node scripts/repartition-parquet.mjs",
+    "to-parquet": "node scripts/to-parquet.mjs"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@fontsource/ibm-plex-sans": "^5.2.8",
+    "ag-grid-community": "^35.3.1",
+    "ag-grid-react": "^35.3.1",
+    "apache-arrow": "^17.0.0",
+    "fflate": "^0.8.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "0.18.5",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "1.5.3-r.3",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "iconv-lite": "^0.6.3",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.vite/
+
+# 由 scripts/prepare-duckdb-wasm.mjs 從 pinned 版本產生（不入庫）
+public/duckdb/
+
+# 產生的測試資料（大檔不入庫）
+fixtures/*.csv
+fixtures/*.xlsx
+fixtures/*.xls
+fixtures/*.json
+fixtures/*.ndjson
+fixtures/*.parquet
+
+# 本地工具設定與 TS 增量建置快取（不入庫）
+.claude/launch.json
+*.tsbuildinfo
+
+# SQLite 私有資料與 DuckDB ATTACH 時可能產生的暫存／空檔（不入庫）
+*.sqlite*
